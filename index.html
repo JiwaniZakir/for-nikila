@@ -326,6 +326,223 @@
     transform: scale(1.3);
   }
 
+  /* SCENE 05 — DATE ASK */
+  .scene-05 {
+    min-height: 100vh;
+    height: auto;
+    padding: 8rem 2.5rem 6rem;
+  }
+  .scene-05 .scene-inner {
+    text-align: center;
+    max-width: 900px;
+  }
+  .scene-05 .label {
+    margin-bottom: 3rem;
+  }
+  .scene-05 .ask {
+    font-size: clamp(3rem, 10vw, 10rem);
+    margin-bottom: 3.5rem;
+  }
+
+  /* Date card */
+  .date-card {
+    max-width: 520px;
+    margin: 0 auto 3rem;
+    padding: 2rem 2.25rem;
+    border: 1px solid rgba(255, 179, 193, 0.18);
+    border-radius: 2px;
+    background: linear-gradient(135deg, rgba(255, 107, 138, 0.05), rgba(255, 179, 193, 0.02));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    text-align: left;
+  }
+  .date-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(244, 236, 216, 0.08);
+    gap: 1.5rem;
+  }
+  .date-row:last-child { border-bottom: none; }
+  .date-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--t-micro);
+    letter-spacing: var(--track-loose);
+    text-transform: uppercase;
+    color: var(--blush);
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+  .date-val {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 1.15rem;
+    color: var(--cream);
+    letter-spacing: var(--track-normal);
+    text-align: right;
+  }
+
+  /* RSVP buttons */
+  .rsvp {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .btn {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 1.4rem;
+    letter-spacing: var(--track-normal);
+    color: var(--cream);
+    background: transparent;
+    border: 1px solid var(--blush);
+    padding: 1.1rem 2.25rem;
+    cursor: pointer;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow: hidden;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--rose);
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: -1;
+  }
+  .btn:hover {
+    border-color: var(--rose);
+    color: var(--bg-deep);
+    transform: translateY(-2px);
+  }
+  .btn:hover::before { transform: translateY(0); }
+  .btn-label { position: relative; z-index: 1; }
+  .btn-arrow {
+    position: relative;
+    z-index: 1;
+    font-style: normal;
+    transition: transform 0.4s ease;
+  }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
+  .btn-def {
+    background: var(--rose);
+    color: var(--bg-deep);
+    border-color: var(--rose);
+  }
+  .btn-def::before { background: var(--blush); }
+  .btn-def:hover { color: var(--bg-deep); border-color: var(--blush); }
+
+  .ps {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(244, 236, 216, 0.55);
+    letter-spacing: var(--track-normal);
+  }
+  .ps em {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  /* CELEBRATION OVERLAY */
+  .celebration {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: radial-gradient(ellipse at center, var(--bg-warm), var(--bg-deep) 80%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    padding: 2rem;
+  }
+  .celebration.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  .celebration-inner {
+    text-align: center;
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+  }
+  .celebration-title {
+    font-size: clamp(3rem, 10vw, 9rem);
+    margin: 2rem 0;
+  }
+  .celebration-sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: var(--cream);
+    letter-spacing: var(--track-normal);
+    margin-bottom: 3rem;
+  }
+  .celebration-small {
+    display: block;
+    margin-top: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-style: normal;
+    font-size: var(--t-micro);
+    letter-spacing: var(--track-loose);
+    text-transform: uppercase;
+    color: var(--blush);
+  }
+  .celebration-close {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--t-micro);
+    letter-spacing: var(--track-loose);
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid rgba(244, 236, 216, 0.3);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .celebration-close:hover {
+    border-color: var(--blush);
+    color: var(--blush);
+  }
+
+  /* Confetti hearts */
+  .confetti {
+    position: fixed;
+    top: -20px;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 301;
+    will-change: transform;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .scene-05 { padding: 6rem 1.25rem 4rem; }
+    .scene-05 .ask { font-size: clamp(2.5rem, 13vw, 4rem); }
+    .date-val { font-size: 1rem; }
+    .btn { font-size: 1.15rem; padding: 0.9rem 1.75rem; }
+    .rsvp { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  }
+
   @media (max-width: 768px) {
     .nav { padding: 1rem 1.25rem; }
     .scene { padding: 0 1.25rem; }
@@ -373,6 +590,7 @@
   <div class="progress-dot" data-scene="1"></div>
   <div class="progress-dot" data-scene="2"></div>
   <div class="progress-dot" data-scene="3"></div>
+  <div class="progress-dot" data-scene="4"></div>
 </div>
 
 <section class="scene scene-01">
@@ -422,6 +640,61 @@
     </div>
   </div>
 </section>
+
+<section class="scene scene-05">
+  <div class="scene-inner">
+    <div class="label" data-reveal>One more thing —</div>
+    <h2 class="display ask" data-reveal data-reveal-delay="1">
+      Can I <em>take you<br>out?</em>
+    </h2>
+
+    <div class="date-card" data-reveal data-reveal-delay="2">
+      <div class="date-row">
+        <span class="date-key">When</span>
+        <span class="date-val">Friday · April 17 · 6:30 PM</span>
+      </div>
+      <div class="date-row">
+        <span class="date-key">Where</span>
+        <span class="date-val">Puttshack · Philadelphia</span>
+      </div>
+      <div class="date-row">
+        <span class="date-key">Pickup</span>
+        <span class="date-val">I'll come get you</span>
+      </div>
+    </div>
+
+    <div class="rsvp" data-reveal data-reveal-delay="2">
+      <button class="btn btn-yes" id="btn-yes">
+        <span class="btn-label">Yes</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="btn btn-def" id="btn-def">
+        <span class="btn-label">Definitely Yes</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <p class="ps" data-reveal data-reveal-delay="2">
+      <em>ps.</em> wear something you can put-put in.
+    </p>
+  </div>
+</section>
+
+<!-- Confetti overlay -->
+<div class="celebration" id="celebration">
+  <div class="celebration-inner">
+    <div class="label" style="justify-content: center;">It's a date.</div>
+    <h2 class="display celebration-title">
+      <em>See you<br>tomorrow.</em>
+    </h2>
+    <p class="celebration-sub">
+      Friday · April 17 · 6:30 PM<br>
+      Puttshack, Philadelphia<br>
+      <span class="celebration-small">Get ready — I'll come pick you up.</span>
+    </p>
+    <button class="celebration-close" id="celebration-close">Close</button>
+  </div>
+</div>
 
 <footer>
   Made with ♥ by Zakir · for Nikila · 2026
@@ -559,7 +832,8 @@
     { x: 0,    y: 0,    z: 0,    rotY: 0,           rotX: 0,     scale: 2.4 },
     { x: 4.5,  y: 0.3,  z: 1,    rotY: -0.35,       rotX: 0.1,   scale: 2.0 },
     { x: -4.5, y: -0.3, z: 1,    rotY: 0.35,        rotX: -0.1,  scale: 2.0 },
-    { x: 0,    y: -0.5, z: -2,   rotY: Math.PI * 2, rotX: 0,     scale: 2.6 }
+    { x: 0,    y: -0.5, z: -2,   rotY: Math.PI * 2, rotX: 0,     scale: 2.6 },
+    { x: 0,    y: -1.5, z: -4,   rotY: Math.PI * 2.5, rotX: 0.15, scale: 1.6 }
   ];
 
   let targetState = { ...keyframes[0] };
@@ -664,6 +938,50 @@
     });
   }, { threshold: 0.25 });
   document.querySelectorAll('[data-reveal]').forEach(el => revealObs.observe(el));
+
+  // ==================== DATE ASK ====================
+  const celebration = document.getElementById('celebration');
+  const btnYes = document.getElementById('btn-yes');
+  const btnDef = document.getElementById('btn-def');
+  const btnClose = document.getElementById('celebration-close');
+
+  function launchConfetti() {
+    const symbols = ['♥', '✦', '♡', '⋆', '✧'];
+    const colors = ['#ff6b8a', '#ffb3c1', '#e8b563', '#f4ecd8', '#ff4466'];
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.color = colors[Math.floor(Math.random() * colors.length)];
+      c.style.fontSize = (0.8 + Math.random() * 1.6) + 'rem';
+      c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+      c.style.animationDelay = (Math.random() * 0.8) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6000);
+    }
+  }
+
+  function sayYes() {
+    celebration.classList.add('show');
+    launchConfetti();
+    // Keep the party going
+    setTimeout(launchConfetti, 1200);
+    setTimeout(launchConfetti, 2400);
+  }
+
+  btnYes.addEventListener('click', sayYes);
+  btnDef.addEventListener('click', sayYes);
+  btnClose.addEventListener('click', () => celebration.classList.remove('show'));
+
+  // Playful: the "Yes" button scoots a bit on hover, but always stays catchable
+  // (not the classic dodge — that'd be mean. Just a tiny flirt.)
+  btnYes.addEventListener('mouseenter', () => {
+    btnYes.style.transform = 'translateY(-2px) translateX(-4px)';
+  });
+  btnYes.addEventListener('mouseleave', () => {
+    btnYes.style.transform = '';
+  });
 </script>
 
 </body>
